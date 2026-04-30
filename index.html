@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>رسالة من القلب | وسام 🤎</title>
+    <!-- Google Fonts: خط يدوي واقعي -->
+    <link href="https://fonts.googleapis.com/css2?family=Damion&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* منع التحديد العشوائي */
+        }
+
+        body {
+            min-height: 100vh;
+            background: #2a1a12;  /* لون بني غامق للخلفية الاحتياطية */
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 1rem;
+        }
+
+        /* --- الخلفية الرئيسية مع تأثير الضوء المتحرك (Ambient Light) --- */
+        .hero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, #8b5a2b, #3b2a1f);
+            z-index: -2;
+        }
+
+        /* تأثير الإضاءة المحيطة المتحركة */
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 215, 150, 0.15) 0%, rgba(0,0,0,0.4) 80%);
+            pointer-events: none;
+            z-index: -1;
+            transition: background-position 0.1s ease;
+        }
+
+        /* --- Glassmorphism Card --- */
+        .glass-card {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(60, 40, 28, 0.55);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            border: 1px solid rgba(245, 222, 179, 0.4);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,235,190,0.1) inset;
+            padding: 2rem 2rem 2rem 2rem;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        /* تنسيق الشموع */
+        .candles-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .candle {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.5));
+            transition: transform 0.2s;
+        }
+        .candle:hover { transform: translateY(-5px); }
+
+        .wax {
+            width: 48px;
+            height: 110px;
+            background: linear-gradient(145deg, #fdeaac, #e7c893);
+            border-radius: 30px 30px 15px 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3), inset -2px -2px 5px rgba(0,0,0,0.1), inset 2px 2px 8px rgba(255,255,200,0.8);
+            position: relative;
+        }
+
+        .wick {
+            width: 4px;
+            height: 12px;
+            background: #2a1a0a;
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 20px;
+            height: 28px;
+            background: radial-gradient(circle, #ffb347, #ff7e05);
+            border-radius: 80% 20% 70% 30% / 60% 50% 50% 40%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px #ff9420, 0 0 5px #ffd966;
+            animation: flicker 0.25s infinite alternate ease-in-out;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 0.95; box-shadow: 0 0 8px orange; }
+            100% { transform: translateX(-52%) scale(1.07) rotate(2deg); opacity: 1; box-shadow: 0 0 25px #ffaa33; }
+        }
+
+        .candle-glow {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255,160,50,0.5) 0%, rgba(255,120,0,0) 70%);
+            border-radius: 50%;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        /* الزر الرئيسي + تأثيرات Hover */
+        .btn-primary {
+            background: linear-gradient(135deg, #a46b3a, #6b3e1c);
+            border: none;
+            padding: 1rem 2.2rem;
+            font-size: 1.7rem;
+            font-weight: bold;
+            font-family: 'Damion', cursive;
+            color: #fff7e8;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3), 0 2px 4px rgba(255,215,150,0.3) inset;
+            transition: 0.2s;
+            margin: 20px 0;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02) translateY(-3px);
+            background: linear-gradient(135deg, #bc7a42, #8b4e26);
+            box-shadow: 0 22px 30px rgba(0,0,0,0.4);
+            animation: shake 0.3s ease-in-out 0s 1;
+        }
+
+        @keyframes shake {
+            0%,100%{ transform: translateX(0); }
+            25%{ transform: translateX(-3px); }
+            75%{ transform: translateX(3px); }
+        }
+
+        /* منطقة الرسالة */
+        .message-box {
+            background: rgba(30, 20, 12, 0.55);
+            border-radius: 32px;
+            padding: 1.8rem;
+            margin-top: 1rem;
+            border-right: 4px solid #dba452;
+            font-family: 'Damion', cursive;
+            font-size: 1.4rem;
+            line-height: 1.75;
+            color: #fef0db;
+            text-shadow: 0 1px 2px black;
+            transition: all 0.3s;
+            text-align: right;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .typewriter-effect {
+            display: none;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.5s ease, transform 0.4s ease;
+        }
+
+        .typewriter-effect.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* أزرار التحكم */
+        .control-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 20px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            background: rgba(210, 150, 75, 0.75);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #2e241f;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+            font-family: monospace;
+        }
+        .ctrl-btn:hover { background: #e6bc8b; transform: scale(1.02);}
+
+        .timer {
+            background: #4d321faa;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-family: monospace;
+            margin-right: 10px;
+        }
+
+        /* نبض خفيف للنص المعروض */
+        .heartbeat-text {
+            animation: heartBeat 1.8s infinite ease-in-out;
+        }
+        @keyframes heartBeat {
+            0% { text-shadow: 0 0 0px #ffd2a5; }
+            50% { text-shadow: 0 0 6px #ffaa66; }
+            100% { text-shadow: 0 0 0px #ffd2a5; }
+        }
+
+        /* عنوان وتوقيع */
+        .footer-love {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 1rem;
+            color: #efdba1;
+            font-weight: 500;
+        }
+
+        /* تأثير القلوب المتساقطة */
+        .heart-drop {
+            position: fixed;
+            top: -30px;
+            font-size: 1.7rem;
+            pointer-events: none;
+            z-index: 999;
+            animation: fallHeart linear forwards;
+            opacity: 0.8;
+        }
+        @keyframes fallHeart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* زر الصوت */
+        .audio-btn {
+            background: #b9844cbd;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 550px) {
+            .glass-card { padding: 1.5rem; }
+            .message-box { font-size: 1.1rem; }
+            .btn-primary { font-size: 1.3rem; }
+            .candles-container { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-bg"></div>
+<div class="ambient-light" id="ambientLight"></div>
+
+<div class="glass-card">
+    <!-- كتلة الشموع الرومانسية -->
+    <div class="candles-container">
+        <div class="candle">
+            <div class="wax"><div class="wick"></div><div class="flame"></div></div>
+            <div class="candle-glow"></div>
+        </div>
+        <div class="candle">
+            <div class="wax"><div class="wick"></div><div class="flame"></div></div>
+            <div class="candle-glow"></div>
+        </div>
+    </div>
+
+    <!-- زر التحكم بالموسيقى -->
+    <div style="display: flex; justify-content: center;">
+        <button id="audioToggleBtn" class="audio-btn">🎵 تشغيل الموسيقى</button>
+    </div>
+
+    <!-- الزر الرئيسي -->
+    <div style="text-align: center;">
+        <button id="mainLoveBtn" class="btn-primary">أفتحي قلبك... 🤎</button>
+    </div>
+
+    <!-- منطقة المؤقت والنبض -->
+    <div style="text-align: center; margin: 10px 0;">
+        <span class="timer" id="timerDisplay">⏳ 0.0 ثانية</span>
+    </div>
+
+    <!-- صندوق الرسالة حيث سيتم كتابتها -->
+    <div class="message-box" id="messageContainer">
+        <div id="typewriterText" class="typewriter-effect"></div>
+    </div>
+
+    <!-- أزرار التحكم -->
+    <div class="control-group">
+        <button id="replayBtn" class="ctrl-btn">🔄 إعادة العرض</button>
+        <button id="restartTypeBtn" class="ctrl-btn">✍️ إعادة الكتابة</button>
+    </div>
+
+    <div class="footer-love">
+        صُنع بكل الحب والتقدير 🤎🤎<br>
+        <span style="font-family: monospace; letter-spacing: 1px;">мade вy aιzen</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- النص الطويل كما هو (بدون تغيير) ----------
+        const fullMessage = `بصي يا ويسو…
+أنا مش عارف أبدأ منين، فقررت أتكلم من قلبي من غير ترتيب… زي ما تيجي تيجي.
+بيقولوا إن لكل حد نصيب من اسمه،
+وإنتِ فعلًا اسمك طالع عليكي… وسام،
+وسام يتلبس بفخر على صدر أي حد يعرفك.
+أنا مهما حاولت أوصفك، مش هقدر أديكي حقك،
+لا في جمالك، ولا طيبتك، ولا قلبك الأبيض، ولا روحك الحلوة وخفة دمك.
+وصدقيني، مهما قلت “شكرًا”، مش هتوفي جزء بسيط من جدعنتك معايا ووقفتك جنبي…
+جمايلك عليا كتير بجد.
+سبحان الله، فيكي قبول غريب…
+بتدخلي القلب بسرعة، ومن غير مجهود.
+يمكن أكتر حاجة مميزة فيكي
+مكس جميل بين الرقة والطيبة
+وبين الذكاء والتصرف الصح،
+وده اللي مخليكي مختلفة… ومفيش زيك.
+بجد شكرًا على كل حاجة،
+شكرًا على وجودك في حياتي،
+وشكرًا إنك دايمًا جنبي.
+وخصوصًا على كلام امبارح…
+أنا ارتحت جدًا، وكنت محتاج أتكلم،
+وإنتِ خلتيني أطلع كل اللي جوايا بسهولة
+من غير ما أحس…
+مع إني أصلًا مش بعرف أحكي.
+شكرًا أوي يا ويسو 🤎`;
+
+        // متغيرات التأثير التدريجي
+        let isTyping = false;
+        let currentIndex = 0;
+        let typedSoFar = "";
+        let typeInterval = null;
+        let startTime = 0;
+        let timerInterval = null;
+        let isMessageVisible = false;
+        let currentDisplayText = "";
+
+        const messageDiv = document.getElementById('typewriterText');
+        const timerDisplaySpan = document.getElementById('timerDisplay');
+        const mainBtn = document.getElementById('mainLoveBtn');
+        const replayBtn = document.getElementById('replayBtn');
+        const restartBtn = document.getElementById('restartTypeBtn');
+
+        // دالة إيقاف المؤقت والكتابة
+        function stopTypingAndTimer() {
+            if (typeInterval) { clearInterval(typeInterval); typeInterval = null; }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            isTyping = false;
+        }
+
+        // بدء الكتابة التدريجية
+        function startTypewriter() {
+            if (!messageDiv) return;
+            stopTypingAndTimer();
+            // إظهار الحاوية مع fade+scale
+            messageDiv.classList.add('show');
+            messageDiv.innerHTML = '';   // تفريغ
+            messageDiv.style.opacity = '1';
+            typedSoFar = "";
+            currentIndex = 0;
+            isTyping = true;
+            isMessageVisible = true;
+            startTime = performance.now();
+            
+            // تشغيل المؤقت
+            timerInterval = setInterval(() => {
+                if (isTyping) {
+                    let elapsed = (performance.now() - startTime) / 1000;
+                    timerDisplaySpan.innerText = `⏳ ${elapsed.toFixed(1)} ثانية`;
+                }
+            }, 100);
+            
+            typeInterval = setInterval(() => {
+                if (currentIndex < fullMessage.length) {
+                    typedSoFar += fullMessage[currentIndex];
+                    messageDiv.innerHTML = typedSoFar.replace(/\n/g, '<br>');
+                    currentIndex++;
+                    // تمرير تلقائي لأسفل (اختياري)
+                    messageDiv.scrollTop = messageDiv.scrollHeight;
+                } else {
+                    // انتهت الكتابة
+                    stopTypingAndTimer();
+                    timerDisplaySpan.innerText = `📖 اكتملت (${(performance.now() - startTime) / 1000} ث)`;
+                    isTyping = false;
+                    // إضافة نبض
+                    messageDiv.classList.add('heartbeat-text');
+                }
+            }, 70); // سرعة الكتابة
+        }
+        
+        // إعادة تعيين وإظهار الرسالة كاملة (عرض فوري بدون كتابة، مع fade)
+        function showFullMessageInstant() {
+            stopTypingAndTimer();
+            messageDiv.classList.add('show');
+            messageDiv.innerHTML = fullMessage.replace(/\n/g, '<br>');
+            messageDiv.classList.add('heartbeat-text');
+            isTyping = false;
+            isMessageVisible = true;
+            timerDisplaySpan.innerText = `📜 ظهرت الرسالة (كاملة)`;
+        }
+        
+        // عندما يضغط المستخدم على زر الحب الرئيسي
+        function onMainButtonClick() {
+            // إذا كانت الرسالة ظاهرة بالفعل، لا نعيد إلا إذا أردنا إعادة تشغيل الكتابة؟
+            // الأفضل: بدء الكتابة التدريجية إن لم تكن قيد التشغيل، وإلا نعيد كتابتها من الصفر.
+            if (typeInterval || isTyping) {
+                // إعادة الكتابة من جديد
+                startTypewriter();
+            } else if (messageDiv.innerHTML.length === 0 || !isMessageVisible) {
+                startTypewriter();
+            } else {
+                // موجودة كاملة, نعيد أيضاً الكتابة الدرامية
+                startTypewriter();
+            }
+            // تأثير إضافي: موسيقى إن كانت متوقفة لا نتدخل لكن زر الصوت منفصل
+        }
+        
+        // إعادة العرض (إظهار فوري)
+        function replayMessage() {
+            if (typeInterval) stopTypingAndTimer();
+            showFullMessageInstant();
+            isMessageVisible = true;
+        }
+        
+        // إعادة الكتابة التدريجية
+        function restartTypewriting() {
+            startTypewriter();
+        }
+        
+        // ربط الأزرار
+        mainBtn.addEventListener('click', onMainButtonClick);
+        replayBtn.addEventListener('click', replayMessage);
+        restartBtn.addEventListener('click', restartTypewriting);
+        
+        // ------------------------------
+        // 1. تأثيرات القلوب المتساقطة ( Falling Hearts )
+        // ------------------------------
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-drop');
+            heart.innerHTML = ['❤️','🤎','💖','✨','💗'][Math.floor(Math.random()*5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 24 + 18) + 'px';
+            heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            heart.style.opacity = Math.random() * 0.7 + 0.4;
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        let heartInterval = setInterval(createFallingHeart, 600);
+        // تقليل التحميل عند مغادرة الصفحة (clean hypothetical)
+        window.addEventListener('beforeunload', ()=> clearInterval(heartInterval));
+        
+        // ------------------------------
+        // 2. تأثير الضوء المتحرك (ambient) بناءً على حركة الفأرة
+        // ------------------------------
+        const ambientDiv = document.getElementById('ambientLight');
+        document.addEventListener('mousemove', (e) => {
+            let x = (e.clientX / window.innerWidth) * 100;
+            let y = (e.clientY / window.innerHeight) * 100;
+            ambientDiv.style.setProperty('--x', x + '%');
+            ambientDiv.style.setProperty('--y', y + '%');
+        });
+        
+        // ------------------------------
+        // 3. التعامل مع الموسيقى الخلفية (Autoplay ممنوع لكن نعطي زر)
+        // ------------------------------
+        const audio = new Audio('https://files.catbox.moe/aznkun.mp3');
+        audio.loop = true;
+        audio.volume = 0.2;  // هادئ
+        let isAudioPlaying = false;
+        const audioBtn = document.getElementById('audioToggleBtn');
+        
+        function toggleAudio() {
+            if (isAudioPlaying) {
+                audio.pause();
+                audioBtn.innerHTML = '🎵 تشغيل الموسيقى';
+            } else {
+                audio.play().then(() => {
+                    audioBtn.innerHTML = '🔇 إيقاف الموسيقى';
+                }).catch(e => {
+                    console.warn("Autoplay prevented, user must interact");
+                    audioBtn.innerHTML = '🎵 اضغط للتشغيل (متصفحك يمنع التشغيل التلقائي)';
+                });
+            }
+            isAudioPlaying = !isAudioPlaying;
+        }
+        audioBtn.addEventListener('click', toggleAudio);
+        
+        // محاولة التشغيل التلقائي الخفيف عند تحميل الصفحة (قد تفشل، لكن يظل الزر)
+        audio.play().then(() => {
+            isAudioPlaying = true;
+            audioBtn.innerHTML = '🔇 إيقاف الموسيقى';
+        }).catch(() => { /* فشل عادي */ });
+        
+        // تأثير إضافي: صوت خفيف عند الضغط على الزر الرئيسي (اختياري نصنعه بسيط)
+        const clickSound = new Audio("data:audio/wav;base64,U3RlYWx0aCBzb3VuZCBub3QgYXZhaWxhYmxl"); // fake, لتجنب الأخطاء نضيف تأثير دامي
+        function playSoftClick() {
+            // صوت افتراضي ليس حقيقي لكن لا نريد أخطاء, بدلاً من ذلك اهتزاز بسيط
+            mainBtn.style.transform = "scale(0.98)";
+            setTimeout(() => { mainBtn.style.transform = ""; }, 100);
+        }
+        mainBtn.addEventListener('click', playSoftClick);
+        
+        // تأثير إضافات أخرى: نجوم خافتة (ما يحتاج لإضافات شفافة لأن الخلفية دافئة وقلوب تكفي)
+        // نبض خفيف للزر وتم بالفعل.
+        console.log("جاهز للحب 💌");
+    })();
+</script>
+</body>
+</html>
